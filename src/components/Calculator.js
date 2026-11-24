@@ -34,7 +34,7 @@ const sanitizeExpression = (expression) => {
 
 const evaluateExpression = (expression) => {
   const source = sanitizeExpression(expression);
-  const tokens = source.match(/-?\d*\.?\d+|[+\-*/]/g);
+  const tokens = source.match(/\d+(?:\.\d+)?|[+\-*/]/g);
   if (!tokens) return NaN;
 
   const precedence = { '+': 1, '-': 1, '*': 2, '/': 2 };
